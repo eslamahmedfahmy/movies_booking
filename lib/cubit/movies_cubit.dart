@@ -6,37 +6,38 @@ part 'movies_state.dart';
 class MoviesCubit extends Cubit<MoviesState> {
   MoviesCubit() : super(MoviesState());
 
-  var selected = <int>[];
+  static const _seats = 35;
+  static const _gaps = [0, 6];
+  static const _busyCount = 15;
 
   Future<void> loadSeats() async {
-    int seats = 35;
-    selected = [];
-    emit(MoviesState(status: MoviesStatus.loading, seats: seats));
+    emit(MoviesState(status: MoviesStatus.loading, seats: _seats, empty: _gaps));
     await Future.delayed(const Duration(seconds: 1));
-    final busy = <int>[];
-    for (var i = 0; i < 15; i++) {
-      final x = Random().nextInt(seats);
-      busy.add(x);
-    }
+    if (isClosed) return;
+    // Exactly _busyCount distinct busy seats, never on a gap.
+    final candidates = [
+      for (var i = 0; i < _seats; i++)
+        if (!_gaps.contains(i)) i
+    ]..shuffle(Random());
     emit(MoviesState(
       status: MoviesStatus.loaded,
-      seats: seats,
-      empty: [0, 6],
-      selected: selected,
-      busy: busy,
+      seats: _seats,
+      empty: _gaps,
+      busy: candidates.take(_busyCount).toList(growable: false),
     ));
   }
 
-  Future<void> select(int index) async {
-    if (selected.contains(index)) {
-      selected.remove(index);
-    } else {
-      selected.add(index);
-    }
-    emit(state.copyWith(selected: selected));
+  void select(int index) {
+    if (!state.status.isLoaded) return;
+    if (state.busy.contains(index) || state.empty.contains(index)) return;
+    // New list each time so earlier states are never mutated.
+    final next = List<int>.of(state.selected);
+    if (!next.remove(index)) next.add(index);
+    emit(state.copyWith(selected: next));
   }
 
-  Future<void> book() async {
+  void book() {
+    if (state.selected.isEmpty) return;
     emit(state.copyWith(status: MoviesStatus.booked));
   }
 }

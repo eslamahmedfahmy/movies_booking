@@ -16,7 +16,7 @@ class BookTicketPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => MoviesCubit(),
+      create: (_) => MoviesCubit()..loadSeats(),
       child: BookTicketView(movie: movie),
     );
   }
@@ -29,7 +29,6 @@ class BookTicketView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.read<MoviesCubit>().loadSeats();
     return BlocListener<MoviesCubit, MoviesState>(
       listener: (context, state) {
         if (state.status.isBooked) {
@@ -39,7 +38,8 @@ class BookTicketView extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.black,
         body: SafeArea(
-          child: Column(
+          child: SingleChildScrollView(
+            child: Column(
             children: [
               _getHeader(context),
               DateDaySelector(
@@ -49,6 +49,7 @@ class BookTicketView extends StatelessWidget {
               const Screen(),
               const SeatSelector(),
             ],
+          ),
           ),
         ),
         bottomNavigationBar: const BuyButton(),
@@ -105,38 +106,34 @@ class BuyButton extends StatelessWidget {
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: ElevatedButton(
-            onPressed: () => context.read<MoviesCubit>().book(),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.yellow,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(24),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
-            ),
-            child: BlocBuilder<MoviesCubit, MoviesState>(
-              builder: (context, state) {
-                return Row(
+          child: BlocBuilder<MoviesCubit, MoviesState>(
+            builder: (context, state) {
+              return ElevatedButton(
+                // Nothing to buy until at least one seat is selected.
+                onPressed: state.totalSelected == 0 ? null : () => context.read<MoviesCubit>().book(),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.yellow,
+                  disabledBackgroundColor: Colors.white24,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+                ),
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Buy ${state.totalSelected > 0 ? '${state.totalSelected} tickets' : ''}',
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 18,
-                      ),
+                      style: const TextStyle(color: Colors.black, fontSize: 18),
                     ),
                     Text(
                       '\$${state.totalPrice}',
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 18,
-                      ),
+                      style: const TextStyle(color: Colors.black, fontSize: 18),
                     ),
                   ],
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),

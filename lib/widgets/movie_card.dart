@@ -45,6 +45,11 @@ class MovieCard extends StatelessWidget {
                   width: 300,
                   height: 533,
                   fit: BoxFit.cover,
+                  cacheWidth: 600,
+                  errorBuilder: (_, __, ___) => const ColoredBox(
+                    color: Colors.white12,
+                    child: Center(child: Icon(Icons.movie_outlined, color: Colors.white54, size: 48)),
+                  ),
                 ),
               ),
             ),

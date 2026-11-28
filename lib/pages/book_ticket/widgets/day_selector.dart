@@ -28,7 +28,7 @@ class _DateDaySelectorState extends State<DateDaySelector> {
 
   void _onPageChange(int index) {
     if (_page != index) {
-      _current = _current.add(Duration(days: index.toInt() - _current.day));
+      _current = DateTime(_current.year, _current.month, index + 1);
       widget.onChanged(_current);
       setState(() {
         _page = index;

@@ -141,9 +141,9 @@ class MoviePage extends StatelessWidget {
       ),
     )
         .then((value) async {
-      if (value) {
+      if (value == true) {
         await Future.delayed(const Duration(milliseconds: 500));
-        // ignore: use_build_context_synchronously
+        if (!context.mounted) return;
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
