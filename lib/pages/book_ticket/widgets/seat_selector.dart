@@ -1,7 +1,9 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_booking/constants.dart';
 import 'package:movies_booking/cubit/movies_cubit.dart';
+import 'package:movies_booking/models/booking_model.dart';
 
 class SeatSelector extends StatefulWidget {
   const SeatSelector({
@@ -13,7 +15,7 @@ class SeatSelector extends StatefulWidget {
 }
 
 class _SeatSelectorState extends State<SeatSelector> {
-  int columns = 7;
+  int columns = seatsPerRow;
 
   void select(int index) {
     context.read<MoviesCubit>().select(index);
@@ -47,6 +49,7 @@ class _SeatSelectorState extends State<SeatSelector> {
                 children: List.generate(
                   state.seats,
                   (index) => Seat(
+                    label: seatLabel(index),
                     status: getStatus(index),
                     onTap: () => select(index),
                   ),
@@ -80,8 +83,9 @@ class _SeatSelectorState extends State<SeatSelector> {
 enum SeatStatus { empty, free, busy, selected }
 
 class Seat extends StatelessWidget {
-  const Seat({super.key, required this.status, this.onTap});
+  const Seat({super.key, required this.status, required this.label, this.onTap});
 
+  final String label;
   final SeatStatus status;
   final VoidCallback? onTap;
 
@@ -90,20 +94,40 @@ class Seat extends StatelessWidget {
     if (status == SeatStatus.empty) {
       return const SizedBox.shrink();
     }
-    return Container(
-      margin: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: status == SeatStatus.selected
-            ? Colors.white
-            : status == SeatStatus.busy
-                ? Colors.white24
-                : null,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white24, width: 1),
-      ),
-      child: InkWell(
-        onTap: status == SeatStatus.busy ? null : onTap,
-        borderRadius: BorderRadius.circular(10),
+    final text = switch (status) {
+      SeatStatus.selected => 'Seat $label, selected',
+      SeatStatus.busy => 'Seat $label, taken',
+      _ => 'Seat $label, free',
+    };
+    return Semantics(
+      label: text,
+      button: status != SeatStatus.busy,
+      child: Container(
+        margin: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: status == SeatStatus.selected
+              ? Colors.white
+              : status == SeatStatus.busy
+                  ? Colors.white24
+                  : null,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: Colors.white24, width: 1),
+        ),
+        child: InkWell(
+          onTap: status == SeatStatus.busy ? null : onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Center(
+            child: ExcludeSemantics(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: status == SeatStatus.selected ? Colors.black : Colors.white54,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

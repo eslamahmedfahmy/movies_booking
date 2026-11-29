@@ -5,7 +5,18 @@ import 'package:flutter/material.dart';
 class AppNavigation extends StatelessWidget {
   const AppNavigation({
     super.key,
+    required this.index,
+    required this.onChanged,
   });
+
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  static const _items = [
+    (Icons.video_camera_back_rounded, 'Movies'),
+    (Icons.local_activity, 'Tickets'),
+    (Icons.person, 'Profile'),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -20,26 +31,17 @@ class AppNavigation extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
             child: Container(
               height: 70,
-              color: Colors.white.withOpacity(.35),
-              child: Padding(
-                padding: const EdgeInsets.all(0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: const [
-                    Icon(
-                      Icons.video_camera_back_rounded,
-                      color: Colors.yellow,
+              color: Colors.white.withValues(alpha: .35),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  for (var i = 0; i < _items.length; i++)
+                    IconButton(
+                      tooltip: _items[i].$2,
+                      onPressed: () => onChanged(i),
+                      icon: Icon(_items[i].$1, color: i == index ? Colors.yellow : Colors.white),
                     ),
-                    Icon(
-                      Icons.local_activity,
-                      color: Colors.white,
-                    ),
-                    Icon(
-                      Icons.person,
-                      color: Colors.white,
-                    )
-                  ],
-                ),
+                ],
               ),
             ),
           ),
