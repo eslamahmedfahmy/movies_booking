@@ -19,15 +19,25 @@ class MoviesState {
     this.empty = const [],
     this.busy = const [],
     this.selected = const [],
-  });
+    DateTime? date,
+    this.time = defaultShowTime,
+  }) : date = date ?? _today();
+
   final MoviesStatus status;
   final int seats;
   final List<int> empty;
   final List<int> busy;
   final List<int> selected;
+  final DateTime date;
+  final String time;
+
+  static DateTime _today() {
+    final n = DateTime.now();
+    return DateTime(n.year, n.month, n.day);
+  }
 
   int get totalSelected => selected.length;
-  int get totalPrice => totalSelected * 8;
+  int get totalPrice => totalSelected * pricePerSeat;
 
   MoviesState copyWith({
     MoviesStatus? status,
@@ -35,6 +45,8 @@ class MoviesState {
     List<int>? empty,
     List<int>? busy,
     List<int>? selected,
+    DateTime? date,
+    String? time,
   }) {
     return MoviesState(
       status: status ?? this.status,
@@ -42,6 +54,8 @@ class MoviesState {
       empty: empty ?? this.empty,
       busy: busy ?? this.busy,
       selected: selected ?? this.selected,
+      date: date ?? this.date,
+      time: time ?? this.time,
     );
   }
 }

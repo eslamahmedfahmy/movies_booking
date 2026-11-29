@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_booking/cubit/tickets_cubit.dart';
+import 'package:movies_booking/data/tickets_repository.dart';
 import 'package:movies_booking/pages/home/home_page.dart';
 
 void main() {
@@ -6,18 +9,24 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.repository});
 
-  // This widget is the root of your application.
+  /// Tests pass their own repository.
+  final TicketsRepository? repository;
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return BlocProvider(
+      create: (_) => TicketsCubit(repository ?? TicketsRepository())..load(),
+      child: MaterialApp(
+        title: 'Movies Booking',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.yellow, brightness: Brightness.dark),
+          useMaterial3: true,
+        ),
+        home: const HomePage(),
       ),
-      home: const HomePage(),
     );
   }
 }

@@ -1,27 +1,23 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:movies_booking/models/movie_model.dart';
+import 'package:movies_booking/models/booking_model.dart';
+import 'package:movies_booking/widgets/poster_image.dart';
 import 'package:movies_booking/widgets/dotted_line.dart';
 import 'package:movies_booking/widgets/glass_icon_button.dart';
 import 'package:movies_booking/widgets/scaleup_animation.dart';
 import 'package:movies_booking/widgets/translate_animation.dart';
 
 class TicketPage extends StatelessWidget {
-  const TicketPage({super.key, required this.movie});
+  const TicketPage({super.key, required this.booking});
 
-  final Movie movie;
+  final Booking booking;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
         children: [
-          Image.network(
-            movie.image,
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.cover,
-          ),
+          PosterImage(booking.movie.image, width: double.infinity, height: double.infinity, cacheWidth: 1000),
           Positioned(
             top: 170,
             left: 40,
@@ -46,12 +42,7 @@ class TicketPage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(40),
                     child: Stack(
                       children: [
-                        Image.network(
-                          movie.image,
-                          width: double.infinity,
-                          height: double.infinity,
-                          fit: BoxFit.cover,
-                        ),
+                        PosterImage(booking.movie.image, width: double.infinity, height: double.infinity, cacheWidth: 1000),
                         Positioned(
                           bottom: 0,
                           left: 0,
@@ -68,7 +59,7 @@ class TicketPage extends StatelessWidget {
                                       children: [
                                         const SizedBox(height: 20),
                                         Text(
-                                          movie.name,
+                                          booking.movie.name,
                                           textAlign: TextAlign.center,
                                           style: const TextStyle(
                                             fontSize: 28,
@@ -77,12 +68,21 @@ class TicketPage extends StatelessWidget {
                                           ),
                                         ),
                                         const SizedBox(height: 10),
-                                        const Text(
-                                          'May 15, 20:00',
-                                          style: TextStyle(
+                                        Text(
+                                          '${formatDate(booking.date)}, ${booking.time}',
+                                          style: const TextStyle(
                                             fontSize: 18,
                                             color: Colors.white,
                                             fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          'Seats ${booking.seats.map(seatLabel).join(', ')}  |  \$${booking.total}',
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            color: Colors.white,
                                           ),
                                         ),
                                         const SizedBox(height: 10),

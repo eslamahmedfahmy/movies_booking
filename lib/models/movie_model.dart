@@ -18,7 +18,7 @@ final movies = [
     image: 'https://i.pinimg.com/originals/c4/b7/36/c4b736cbbc8caea7179a513ca9dd717b.jpg',
   ),
   Movie(
-    name: 'Top gunn - Maverick',
+    name: 'Top Gun: Maverick',
     image: 'https://images.hdqwalls.com/download/2022-top-gun-maverick-zz-1080x1920.jpg',
   ),
   Movie(
@@ -62,7 +62,7 @@ final movies = [
   Movie(
     name: 'An Irish goodbye',
     image:
-        'https://m.media-amazon.com/images/M/MV5BZjRkMDEwNWMtNjA2OS00Njk1LWIzMWItZDk3ODc0MTcwYTQ5XkEyXkFqcGdeQXVyMTI0OTgwMTUw._V1_.jpg',
+        'https://image.tmdb.org/t/p/w500/hQPk5oULFxeezq5Viq9SqjLoeDG.jpg',
   ),
   Movie(
     name: 'Tell it like a woman',
@@ -70,7 +70,7 @@ final movies = [
   ),
   Movie(
     name: 'The Banshees of Inisherin',
-    image: 'https://picfiles.alphacoders.com/552/thumb-552080.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/en/6/6e/The_Banshees_of_Inisherin.jpg',
   ),
   Movie(
     name: 'Babylon',

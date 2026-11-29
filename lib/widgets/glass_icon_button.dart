@@ -6,14 +6,19 @@ class GlassIconButton extends StatelessWidget {
     super.key,
     required this.icon,
     this.onTap,
+    this.tooltip,
   });
+
+  final String? tooltip;
 
   final Widget icon;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return Tooltip(
+      message: tooltip ?? '',
+      child: InkWell(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(35),
@@ -24,11 +29,12 @@ class GlassIconButton extends StatelessWidget {
             height: 70,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(35),
-              color: Colors.white.withOpacity(.35),
+              color: Colors.white.withValues(alpha: .35),
             ),
             child: icon,
           ),
         ),
+      ),
       ),
     );
   }

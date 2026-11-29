@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movies_booking/constants.dart';
+import 'package:movies_booking/cubit/tickets_cubit.dart';
+import 'package:movies_booking/models/booking_model.dart';
+import 'package:movies_booking/widgets/poster_image.dart';
 import 'package:movies_booking/models/movie_model.dart';
 import 'package:movies_booking/pages/book_ticket/book_ticket_page.dart';
 import 'package:movies_booking/pages/ticket/ticket_page.dart';
@@ -27,10 +32,7 @@ class MoviePage extends StatelessWidget {
               tag: movie.name,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(50),
-                child: Image.network(
-                  movie.image,
-                  fit: BoxFit.cover,
-                ),
+                child: PosterImage(movie.image, cacheWidth: 1000),
               ),
             ),
           ),
@@ -141,16 +143,19 @@ class MoviePage extends StatelessWidget {
       ),
     )
         .then((value) async {
-      if (value) {
+      if (value is Booking) {
+        if (!context.mounted) return;
+        // Save first, so the ticket is kept even if the user leaves right away.
+        await context.read<TicketsCubit>().add(value);
         await Future.delayed(const Duration(milliseconds: 500));
-        // ignore: use_build_context_synchronously
+        if (!context.mounted) return;
         Navigator.pushReplacement(
           context,
           PageRouteBuilder(
             pageBuilder: ((context, animation, secondaryAnimation) => FadeTransition(
                   opacity: animation,
                   child: TicketPage(
-                    movie: movie,
+                    booking: value,
                   ),
                 )),
           ),
@@ -159,18 +164,17 @@ class MoviePage extends StatelessWidget {
     });
   }
 
-  Row _getMovieChips() {
-    return Row(
+  Widget _getMovieChips() {
+    return Wrap(
+      spacing: 9,
+      runSpacing: 9,
       children: [
         AppChip(
-          text: 'IMDB 8.1',
+          text: '${showTimes.length} showtimes a day',
           color: Colors.yellow,
           textColor: Colors.black,
         ),
-        const SizedBox(width: 9),
-        AppChip(text: 'Text1'),
-        const SizedBox(width: 9),
-        AppChip(text: 'Text2'),
+        AppChip(text: '\$$pricePerSeat per seat'),
       ],
     );
   }

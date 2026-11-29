@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movies_booking/constants.dart';
 import 'package:movies_booking/widgets/scaleup_animation.dart';
 import 'package:movies_booking/widgets/translate_animation.dart';
 
@@ -15,63 +16,53 @@ class DateDaySelector extends StatefulWidget {
 }
 
 class _DateDaySelectorState extends State<DateDaySelector> {
-  late PageController _pageController;
-  late DateTime _current;
+  late final PageController _pageController;
+  late final List<DateTime> _days;
   int _page = 0;
+
   @override
   void initState() {
     super.initState();
-    _current = DateTime.now();
-    _page = _current.day - 1;
-    _pageController = PageController(initialPage: _page.toInt(), viewportFraction: .23);
+    final now = DateTime.now();
+    // Today and the next days, across month ends. Past days are not offered.
+    _days = List.generate(bookableDays, (i) => DateTime(now.year, now.month, now.day + i));
+    _pageController = PageController(viewportFraction: .23);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   void _onPageChange(int index) {
-    if (_page != index) {
-      _current = _current.add(Duration(days: index.toInt() - _current.day));
-      widget.onChanged(_current);
-      setState(() {
-        _page = index;
-      });
-    }
+    if (_page == index) return;
+    setState(() => _page = index);
+    widget.onChanged(_days[index]);
   }
 
   @override
   Widget build(BuildContext context) {
-    var firstDay = DateTime(_current.year, _current.month, 0);
-    int daysInMonth = DateTime(_current.year, _current.month + 1, 0).day;
-
     return SizedBox(
       height: 130,
       child: TranslateRightAnimation(
         child: ScaleUpAnimation(
           child: ShadowedBox(
             child: PageView(
-              onPageChanged: (value) => _onPageChange(value),
+              onPageChanged: _onPageChange,
               controller: _pageController,
-              children: List.generate(
-                daysInMonth,
-                (index) {
-                  firstDay = firstDay.add(const Duration(days: 1));
-                  final isSelected = index == _page;
-                  final angle = isSelected
-                      ? 0.0
-                      : index > _page
-                          ? index.isOdd
-                              ? .18
-                              : -.18
-                          : index.isOdd
-                              ? -.18
-                              : .18;
-                  return Transform.rotate(
-                    angle: angle,
-                    child: DayCard(
-                      dateTime: firstDay,
-                      isSelected: isSelected,
-                    ),
-                  );
-                },
-              ),
+              children: List.generate(_days.length, (index) {
+                final isSelected = index == _page;
+                final angle = isSelected
+                    ? 0.0
+                    : index > _page
+                        ? (index.isOdd ? .18 : -.18)
+                        : (index.isOdd ? -.18 : .18);
+                return Transform.rotate(
+                  angle: angle,
+                  child: DayCard(dateTime: _days[index], isSelected: isSelected),
+                );
+              }),
             ),
           ),
         ),
@@ -79,7 +70,6 @@ class _DateDaySelectorState extends State<DateDaySelector> {
     );
   }
 }
-
 class ShadowedBox extends StatelessWidget {
   const ShadowedBox({super.key, required this.child});
 
@@ -101,7 +91,7 @@ class ShadowedBox extends StatelessWidget {
                 ],
                 colors: [
                   Colors.black,
-                  Colors.black.withOpacity(0),
+                  Colors.black.withValues(alpha: 0),
                   Colors.black,
                 ],
               ),
