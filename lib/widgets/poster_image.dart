@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Network poster with a fallback, so a dead link shows an icon instead of an error.
 class PosterImage extends StatelessWidget {

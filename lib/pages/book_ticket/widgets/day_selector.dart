@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movies_booking/constants.dart';
 import 'package:movies_booking/widgets/scaleup_animation.dart';
 import 'package:movies_booking/widgets/translate_animation.dart';

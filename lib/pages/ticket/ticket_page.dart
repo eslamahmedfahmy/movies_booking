@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movies_booking/models/booking_model.dart';
 import 'package:movies_booking/widgets/poster_image.dart';
 import 'package:movies_booking/widgets/dotted_line.dart';
