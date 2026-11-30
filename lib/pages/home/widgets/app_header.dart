@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movies_booking/models/movie_model.dart';
 import 'package:movies_booking/widgets/glass_icon_button.dart';
 import 'package:movies_booking/widgets/movie_card.dart';

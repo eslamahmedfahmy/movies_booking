@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movies_booking/pages/home/widgets/all_movies.dart';
 import 'package:movies_booking/pages/home/widgets/app_header.dart';
 import 'package:movies_booking/pages/home/widgets/app_navigation.dart';

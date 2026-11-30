@@ -2,6 +2,9 @@
 
 A Flutter app for booking cinema seats. Pick a movie, choose a day and showtime, tap your seats, and get a ticket that stays saved on your device.
 
+[![Flutter CI](https://github.com/eslamahmedfahmy/movies_booking/actions/workflows/flutter.yml/badge.svg)](https://github.com/eslamahmedfahmy/movies_booking/actions/workflows/flutter.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ## Screenshots
 
 Taken from the web build (420x860). Some posters show a film icon in the web build because a few image hosts block browsers; on a phone they load normally.
@@ -74,3 +77,13 @@ test/                        unit and widget tests
 - Buying only saves a ticket on the device. There is no payment, no account, and tickets are not shared between devices.
 - Posters are hotlinked from third-party sites and can break. The home grid builds all cards at once.
 - Only tested on web and with Flutter tests. Android, iOS and desktop builds were not run. The Android release uses the debug signing key and the `com.example` application id.
+
+## Verification
+
+- `flutter analyze`: no issues. `flutter test`: 18 tests pass. `flutter build web --release` succeeds.
+- CI (`.github/workflows/flutter.yml`) runs analyze, test, a web build and a debug APK build on every push and pull request.
+- Not verified: no run on a physical device or emulator, and no iOS or desktop build.
+
+## License
+
+[MIT](LICENSE)
